@@ -13,6 +13,12 @@ This article explains Pocket Network’s Agentic Marketplace in three parts: why
 - [Part 3 — Safe MCP or HTTP integration](https://github.com/frenzoblings57-dot/pocket-agentic-marketplace-guide#part-three)
 - [Open the full interactive guide](https://github.com/frenzoblings57-dot/pocket-agentic-marketplace-guide)
 
+For the three distinct publication URLs required by the quest, read the dedicated pieces:
+
+- [Published Part 1 — Why Agents Need Pay-per-Call Data](part-1-why-agents-need-pay-per-call-data.md)
+- [Published Part 2 — How the Agentic Marketplace Works](part-2-how-the-agentic-marketplace-works.md)
+- [Published Part 3 — Safe MCP and HTTP Integration](part-3-safe-mcp-http-integration.md)
+
 ---
 
 ## Part 1 — Why AI agents need pay-per-call data services
