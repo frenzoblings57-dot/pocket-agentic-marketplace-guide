@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical guide to Pocket Network's Agentic Marketplace, pay-per-call services, and safe MCP or HTTP integration.">
+  <title>Pocket Agentic Marketplace Guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark">↗</span><span>Pocket / field guide</span></a>
+      <nav class="nav" aria-label="Guide sections">
+        <a data-nav="part-one" href="#part-one">01 / Why</a>
+        <a data-nav="part-two" href="#part-two">02 / How</a>
+        <a data-nav="part-three" href="#part-three">03 / Integrate</a>
+      </nav>
+    </div>
+    <div class="progress-track" aria-hidden="true"><span data-progress></span></div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">Agentic marketplace / technical briefing</div>
+        <h1 id="hero-title">Pay-per-call infrastructure for agents that need real data.</h1>
+        <p class="lede">A three-part guide to discovering Pocket services, understanding the payment boundary, and integrating with spending limits and response validation.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#part-one">Start with the problem →</a>
+          <a class="button" href="https://agent.pocket.network/services" target="_blank" rel="noreferrer">Browse live services ↗</a>
+        </div>
+      </div>
+      <div class="panel flow" aria-label="Agentic marketplace flow diagram">
+        <svg viewBox="0 0 520 340" role="img" aria-labelledby="flow-title flow-desc">
+          <title id="flow-title">Agentic marketplace request flow</title>
+          <desc id="flow-desc">An agent or MCP client discovers a service, sends a request, receives a payment challenge, and retries with payment. A supplier returns the service response.</desc>
+          <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#22d3ee"/></marker></defs>
+          <rect x="18" y="28" width="140" height="72" rx="14" fill="#142b45" stroke="#22d3ee"/><text x="88" y="58" text-anchor="middle" fill="#e6f1ff" font-size="15" font-weight="700">Agent / MCP</text><text x="88" y="80" text-anchor="middle" fill="#9fb4c9" font-size="12">intent + request</text>
+          <rect x="190" y="28" width="140" height="72" rx="14" fill="#142b45" stroke="#a7f3d0"/><text x="260" y="58" text-anchor="middle" fill="#e6f1ff" font-size="15" font-weight="700">Marketplace</text><text x="260" y="80" text-anchor="middle" fill="#9fb4c9" font-size="12">discover + route</text>
+          <rect x="362" y="28" width="140" height="72" rx="14" fill="#142b45" stroke="#fbbf24"/><text x="432" y="58" text-anchor="middle" fill="#e6f1ff" font-size="15" font-weight="700">Supplier</text><text x="432" y="80" text-anchor="middle" fill="#9fb4c9" font-size="12">service result</text>
+          <path d="M158 64 H188" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/><path d="M330 64 H360" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+          <rect x="90" y="180" width="340" height="86" rx="16" fill="#050b14" stroke="#fbbf24"/><text x="260" y="211" text-anchor="middle" fill="#fde68a" font-size="15" font-weight="700">402 Payment Required</text><text x="260" y="235" text-anchor="middle" fill="#9fb4c9" font-size="12">terms → sign → retry with payment</text><text x="260" y="254" text-anchor="middle" fill="#9fb4c9" font-size="11">x402 / MPP payment boundary</text>
+          <path d="M260 100 V178" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+          <path d="M430 180 C470 145 470 120 430 100" fill="none" stroke="#a7f3d0" stroke-width="2" marker-end="url(#arrow)"/>
+        </svg>
+        <div class="legend"><span>request path</span><span>payment boundary</span><span>service response</span></div>
+      </div>
+    </section>
+
+    <section class="part" id="part-one" data-section aria-labelledby="part-one-title">
+      <div class="shell">
+        <div class="section-head"><div class="part-number">01</div><div><div class="eyebrow">The problem</div><h2 id="part-one-title">Why agents need pay-per-call data services</h2><p class="lede">An agent is only as useful as the data it can reach, but every new API usually brings another account, key, billing contract, and security boundary.</p></div></div>
+        <div class="grid">
+          <article class="card"><div class="kicker">01 / access</div><h3>Agents need a catalogue</h3><p>Research agents need search, extraction, document tools, inference, and blockchain RPC. A catalogue makes services discoverable by capability instead of forcing every developer to maintain a private list of endpoints.</p></article>
+          <article class="card"><div class="kicker">02 / payment</div><h3>Usage should match cost</h3><p>Pay-per-call pricing maps a small request to a small charge. The caller can decide whether the result is worth the spend before retrying a payment challenge.</p></article>
+          <article class="card"><div class="kicker">03 / identity</div><h3>Payment can be the credential</h3><p>Pocket's documentation describes a model with no API keys for agents. The request is authorized by the payment flow rather than a long-lived provider secret.</p></article>
+          <article class="card wide"><div class="kicker">The design question</div><h3>What should the agent verify before it pays?</h3><p>At minimum: the service identity, endpoint, current price, payment network, requested scope, response schema, and maximum spend. A useful integration makes those checks visible instead of burying them in a tool call.</p></article>
+          <article class="card"><div class="kicker">Pocket reference</div><h3>Any API that answers with JSON</h3><p>Pocket's documentation presents the marketplace as a place for data APIs, LLM inference, MCP servers, document tools, and blockchain RPC.</p><a href="https://docs.pocket.network/" target="_blank" rel="noreferrer">Read the official overview ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="part-two" data-section aria-labelledby="part-two-title">
+      <div class="shell">
+        <div class="section-head"><div class="part-number">02</div><div><div class="eyebrow">The machinery</div><h2 id="part-two-title">How the Agentic Marketplace works</h2><p class="lede">Discovery, payment, routing, and service delivery are separate steps. Keeping them separate makes the system easier to inspect and safer to automate.</p></div></div>
+        <div class="grid">
+          <article class="card wide"><div class="kicker">service discovery</div><h3>Find a service card before you call</h3><p>A service card can expose the service ID, protocol, endpoint, supported methods, schemas, price, payment networks, and status. The Agentic Portal is the human-readable catalogue for this information.</p><table class="table"><thead><tr><th>Check</th><th>Question</th></tr></thead><tbody><tr><td>Identity</td><td>Is this the intended service ID and supplier-backed resource?</td></tr><tr><td>Cost</td><td>What is the current price and which network can settle it?</td></tr><tr><td>Contract</td><td>What request and response schema does the service publish?</td></tr></tbody></table></article>
+          <article class="card"><div class="kicker">payment boundary</div><h3>402 is a decision point</h3><p>The first paid call can return <code>402 Payment Required</code> with terms. The caller signs the terms and retries with the payment attached. A plain HTTP node does not automatically perform that signing step.</p><div class="callout">Treat 402 as a structured authorization request, not as a generic failure.</div></article>
+          <article class="card"><div class="kicker">x402 / MPP</div><h3>Protocol, not a secret</h3><p>The payment mechanism carries the terms needed to settle a request. Keep wallet material in a dedicated payment-aware layer and keep it out of prompts, workflow exports, screenshots, and logs.</p></article>
+          <article class="card"><div class="kicker">suppliers</div><h3>Results come from service providers</h3><p>Marketplace routing connects a request to suppliers that serve the advertised service. A response should still be checked against its schema and provenance before an agent treats it as evidence.</p></article>
+          <article class="card full"><div class="kicker">A compact request lifecycle</div><h3>Discover → quote → authorize → retry → validate</h3><p>That sequence is the core mental model. Discovery answers what exists. The payment challenge answers what the call will cost. Authorization approves the spend. The retry requests the service. Validation decides whether the returned data is usable.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="part-three" data-section aria-labelledby="part-three-title">
+      <div class="shell">
+        <div class="section-head"><div class="part-number">03</div><div><div class="eyebrow">The integration</div><h2 id="part-three-title">Integrate with MCP or HTTP, safely</h2><p class="lede">Start with an inspectable request. Add payment only in a controlled layer. Validate the response before it reaches the model or downstream automation.</p></div></div>
+        <div class="grid">
+          <article class="card wide"><div class="kicker">HTTP / discovery</div><h3>Describe the request before you pay</h3><p>This is the shape of a search request. The endpoint and price should come from the current service card, not from a stale workflow export.</p><div class="code-wrap"><button class="copy" data-copy="#http-code">Copy</button><pre id="http-code">POST https://agent.pocket.network/v1/agentsearch-web-search-v1/v1/search
+content-type: application/json
+
+{
+  "query": "Pocket Network Shannon developer documentation",
+  "max_results": 3
+}</pre></div></article>
+          <article class="card"><div class="kicker">MCP / tools</div><h3>Keep the tool contract small</h3><p>An MCP wrapper should expose a narrow tool schema such as <code>search_web(query, max_results)</code>. The wrapper can enforce a maximum result count and reject unexpected destinations before payment.</p><div class="callout safe">MCP is an interface. It does not remove the need for payment, spend, or response controls.</div></article>
+          <article class="card wide"><div class="kicker">HTTP / extraction</div><h3>Extract a source for verification</h3><p>After selecting a source URL, request structured content. Keep the source URL, service ID, request ID, HTTP status, and truncation flag beside the extracted text.</p><div class="code-wrap"><button class="copy" data-copy="#extract-code">Copy</button><pre id="extract-code">POST https://agent.pocket.network/v1/agentsearch-web-extract-v1/v1/extract
+content-type: application/json
+
+{
+  "url": "https://docs.pocket.network/",
+  "formats": ["markdown", "text"],
+  "max_chars": 12000
+}</pre></div></article>
+          <article class="card"><div class="kicker">validation</div><h3>Reject weak evidence</h3><p>Check that the response is JSON, the service ID matches, the error field is null, the source URL is expected, and the metadata reports a usable status code and content type.</p></article>
+          <article class="card full"><div class="kicker">operator checklist</div><h3>Make the safe path the default</h3><div class="checklist"><label class="check"><input type="checkbox"> Set a per-run and per-day spend limit.</label><label class="check"><input type="checkbox"> Allow only approved service IDs and networks.</label><label class="check"><input type="checkbox"> Keep signing keys outside workflow exports and prompts.</label><label class="check"><input type="checkbox"> Log request ID, status, price, and source URL.</label><label class="check"><input type="checkbox"> Validate schema, provenance, and truncation before use.</label><label class="check"><input type="checkbox"> Stop on payment or validation errors instead of guessing.</label></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <p><strong>Sources:</strong> <a href="https://docs.pocket.network/" target="_blank" rel="noreferrer">Pocket Network documentation</a> · <a href="https://agent.pocket.network/services" target="_blank" rel="noreferrer">Agentic Portal services</a> · <a href="https://agent.pocket.network/services/agentsearch-web-search-v1" target="_blank" rel="noreferrer">AgentSearch service card</a> · <a href="https://agent.pocket.network/services/agentsearch-web-extract-v1" target="_blank" rel="noreferrer">Web Extract service card</a></p>
+    <p>Prices, payment networks, service status, and schemas can change. Verify the live service card before running a paid request.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
